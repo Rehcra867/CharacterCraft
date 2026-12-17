@@ -1,0 +1,1490 @@
+{
+	"feat": [
+		{
+			"name": "Ability Score Improvement",
+			"source": "XPHB",
+			"page": 202,
+			"freeRules2024": true,
+			"category": "G",
+			"prerequisite": [
+				{
+					"level": 4
+				}
+			],
+			"repeatable": true,
+			"repeatableHidden": true,
+			"ability": [
+				{
+					"choose": {
+						"from": [
+							"str",
+							"dex",
+							"con",
+							"int",
+							"wis",
+							"cha"
+						],
+						"amount": 2
+					},
+					"hidden": true
+				},
+				{
+					"choose": {
+						"from": [
+							"str",
+							"dex",
+							"con",
+							"int",
+							"wis",
+							"cha"
+						],
+						"count": 2
+					},
+					"hidden": true
+				}
+			],
+			"entries": [
+				"Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can't increase an ability score above 20.",
+				{
+					"type": "entries",
+					"name": "Repeatable",
+					"entries": [
+						"You can take this feat more than once."
+					]
+				}
+			]
+		},{
+			"name": "Actor",
+			"source": "XPHB",
+			"page": 202,
+			"category": "G",
+			"prerequisite": [
+				{
+					"level": 4,
+					"ability": [
+						{
+							"cha": 13
+						}
+					]
+				}
+			],
+			"ability": [
+				{
+					"cha": 1
+				}
+			],
+			"entries": [
+				"You gain the following benefits.",
+				{
+					"type": "entries",
+					"name": "Impersonation",
+					"entries": [
+						"While you're disguised as a real or fictional person, you have Advantage on Charisma ({@skill Deception|XPHB} or {@skill Performance|XPHB}) checks to convince others that you are that person."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Mimicry",
+					"entries": [
+						"You can mimic the sounds of other creatures, including speech. A creature that hears the mimicry must succeed on a Wisdom ({@skill Insight|XPHB}) check to determine the effect is faked ({@dc 8} plus your Charisma modifier and Proficiency Bonus)."
+					]
+				}
+			]
+		}
+	],
+	"spell": [
+		{
+			"name": "Acid Splash",
+			"source": "XPHB",
+			"page": 239,
+			"freeRules2024": true,
+			"level": 0,
+			"school": "V",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 60
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true
+			},
+			"duration": [
+				{
+					"type": "instant"
+				}
+			],
+			"entries": [
+				"You create an acidic bubble at a point within range, where it explodes in a 5-foot-radius Sphere. Each creature in that Sphere must succeed on a Dexterity saving throw or take {@damage 1d6} Acid damage."
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Cantrip Upgrade",
+					"entries": [
+						"The damage increases by {@damage 1d6} when you reach levels 5 ({@damage 2d6}), 11 ({@damage 3d6}), and 17 ({@damage 4d6})."
+					]
+				}
+			],
+			"scalingLevelDice": {
+				"label": "Acid damage",
+				"scaling": {
+					"1": "1d6",
+					"5": "2d6",
+					"11": "3d6",
+					"17": "4d6"
+				}
+			},
+			"damageInflict": [
+				"acid"
+			],
+			"savingThrow": [
+				"dexterity"
+			],
+			"miscTags": [
+				"SCL",
+				"SGT"
+			],
+			"areaTags": [
+				"MT"
+			]
+		},{
+			"name": "Aid",
+			"source": "PHB",
+			"page": 211,
+			"srd": true,
+			"basicRules": true,
+			"otherSources": [
+				{
+					"source": "RMR",
+					"page": 50
+				}
+			],
+			"reprintedAs": [
+				"Aid|XPHB"
+			],
+			"level": 2,
+			"school": "A",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "feet",
+					"amount": 30
+				}
+			},
+			"components": {
+				"v": true,
+				"s": true,
+				"m": "a tiny strip of white cloth"
+			},
+			"duration": [
+				{
+					"type": "timed",
+					"duration": {
+						"type": "hour",
+						"amount": 8
+					}
+				}
+			],
+			"entries": [
+				"Your spell bolsters your allies with toughness and resolve. Choose up to three creatures within range. Each target's hit point maximum and current hit points increase by 5 for the duration."
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"When you cast this spell using a spell slot of 3rd level or higher, a target's hit points increase by an additional 5 for each slot level above 2nd."
+					]
+				}
+			],
+			"miscTags": [
+				"HL"
+			],
+			"areaTags": [
+				"MT"
+			]
+		}
+	],
+	"item": [
+		{
+			"name": "Longsword",
+			"source": "PHB",
+			"page": 149,
+			"srd": true,
+			"basicRules": true,
+			"reprintedAs": [
+				"Longsword|XPHB"
+			],
+			"edition": "classic",
+			"type": "M",
+			"rarity": "none",
+			"weight": 3,
+			"value": 1500,
+			"weaponCategory": "martial",
+			"property": [
+				"V"
+			],
+			"dmg1": "1d8",
+			"dmgType": "S",
+			"dmg2": "1d10",
+			"sword": true,
+			"weapon": true
+		},
+		{
+			"name": "Longsword",
+			"source": "XPHB",
+			"page": 215,
+			"freeRules2024": true,
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 3,
+			"value": 1500,
+			"weaponCategory": "martial",
+			"property": [
+				"V|XPHB"
+			],
+			"mastery": [
+				"Sap|XPHB"
+			],
+			"dmg1": "1d8",
+			"dmgType": "S",
+			"dmg2": "1d10",
+			"sword": true,
+			"weapon": true,
+			"hasFluffImages": true
+		},{
+			"name": "Wrought-Iron Tower",
+			"source": "CoA",
+			"page": 276,
+			"baseItem": "warhammer|PHB",
+			"type": "M",
+			"rarity": "artifact",
+			"reqAttune": true,
+			"weight": 2,
+			"weaponCategory": "martial",
+			"property": [
+				"V"
+			],
+			"dmg1": "1d8",
+			"dmgType": "B",
+			"dmg2": "1d10",
+			"bonusWeapon": "+3",
+			"bonusAc": "+2",
+			"bonusSavingThrow": "+2",
+			"recharge": "dawn",
+			"rechargeAmount": 10,
+			"charges": 10,
+			"entries": [
+				"Constructed from the same materials as his tower, Dispater's Wrought-Iron Tower is a powerful weapon that marks his rule over Dis. It embodies his ideals, representing defense, authority, and power. Its construction changes hourly, similar to the tower, appearing as either iron, steel, lead, or adamantine.",
+				"The Wrought-Iron Tower is a magic staff that functions as a warhammer and you have a +3 bonus to attack and damage rolls made with it. If a creature is vulnerable to a certain type of damage, all damage dealt with the staff is converted to that damage type. When you hit a good aligned creature with it, that creature takes an extra {@damage 3d6} fire damage.",
+				"While holding the staff, you can control and navigate through the Iron Tower in Dis. While the staff is on the layer of Dis, Dispater knows the exact location of it, and is capable of teleporting to within 30 feet of it at will.",
+				{
+					"type": "entries",
+					"name": "Random Properties",
+					"entries": [
+						"The Wrought-Iron Tower has the following random properties:",
+						{
+							"type": "list",
+							"items": [
+								"2 {@table Artifact Properties; Minor Beneficial Properties|dmg|minor beneficial} properties."
+							]
+						}
+					]
+				},
+				{
+					"type": "entries",
+					"name": "The Best Offense",
+					"entries": [
+						"While attuned to the staff, you have a +2 bonus to AC and a +2 bonus to all saving throws.",
+						"Additionally, the staff has 10 charges. When you make an attack, you may spend 1 or more charges. For each charge spent, you deal an additional 2 fire damage on a successful attack. Charges are still consumed if the attack misses. The staff regains all charges each day at dawn.",
+						"After dealing damage with the staff, you may use a bonus action and expend 1 charge to replace the damage dealt with your total AC instead."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Rulership",
+					"entries": [
+						"The Wrought-Iron Tower also functions as a {@item Rod of Rulership}, with an increased save DC of 18. This property costs 3 charges to use, though a creature that successfully saves against one of its uses is immune to future uses for 24 hours."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Slag",
+					"entries": [
+						"You can cast {@spell Searing Smite} at 6th level on yourself, expending 1 charge. Instead of doing fire damage, you may have Searing Smite inflict acid damage. The spell requires no {@status concentration} and lasts for 1 minute."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Destroying the Staff",
+					"entries": [
+						"The Wrought-Iron Tower can only be destroyed inside the Iron Tower on Dis. Located somewhere within the tower is the forge that Dispater used to create the staff. An attuned creature must place the staff into the forge fires, then cast {@spell Dispel Evil and Good} and touch the staff. They then take {@damage 20d10} fire damage, which ignores resistance and immunities. If the attuned creature survives the fire damage, the staff is destroyed."
+					]
+				}
+			],
+			"attachedSpells": [
+				"searing smite",
+				"dispel evil and good"
+			],
+			"hasFluffImages": true
+		},
+		{
+			"name": "Lute",
+			"source": "PHB",
+			"page": 154,
+			"srd": true,
+			"basicRules": true,
+			"reprintedAs": [
+				"Lute|XPHB"
+			],
+			"edition": "classic",
+			"type": "INS",
+			"rarity": "none",
+			"weight": 2,
+			"value": 3500
+		},
+		{
+			"name": "Netherese Ring of Protection",
+			"source": "PaBTSO",
+			"page": 50,
+			"type": "RG|DMG",
+			"rarity": "rare",
+			"reqAttune": true,
+			"bonusAc": "+1",
+			"bonusSavingThrow": "+4",
+			"entries": [
+				"You gain a +1 bonus to AC and saving throws while wearing this ring.",
+				"The ring is made from a single piece of mystical green glass that's stronger than steel. It has the added property of making the wearer less likely to drop or lose anything held in the hand the ring is on. The wearer receives a +4 bonus to saving throws or checks made to avoid dropping or being disarmed of any item held in that hand."
+			]
+		},
+		{
+			"name": "Stonebreaker's Breastplate",
+			"source": "BGG",
+			"page": 116,
+			"baseItem": "breastplate|PHB",
+			"type": "MA",
+			"resist": [
+				"bludgeoning",
+				"piercing",
+				"slashing"
+			],
+			"rarity": "legendary",
+			"reqAttune": true,
+			"weight": 20,
+			"ac": 14,
+			"entries": [
+				"This breastplate is made from marbled granite, though it feels no heavier than a typical metal breastplate. Its chest is emblazoned with the stone rune.",
+				"While wearing this breastplate, you have resistance to bludgeoning, piercing, and slashing damage and are immune to being knocked prone.",
+				{
+					"type": "entries",
+					"name": "Invoking the Rune",
+					"entries": [
+						"As an action, you can invoke the breastplate's rune to cast the {@spell wall of stone} spell (save {@dc 14}) with it. When you cast the spell in this way, you have advantage on saving throws made to maintain {@status concentration} on the spell.",
+						"Once the rune has been invoked, it can't be invoked again until the next dawn.",
+						"This armor consists of a fitted metal chest piece worn with supple leather. Although it leaves the legs and arms relatively unprotected, this armor provides good protection for the wearer's vital organs while leaving the wearer relatively unencumbered."
+					]
+				}
+			],
+			"attachedSpells": [
+				"wall of stone"
+			]
+		}
+	],
+	"background": [
+		{
+			"name": "Acolyte",
+			"source": "PHB",
+			"page": 127,
+			"srd": true,
+			"basicRules": true,
+			"reprintedAs": [
+				"Acolyte|XPHB"
+			],
+			"skillProficiencies": [
+				{
+					"insight": true,
+					"religion": true
+				}
+			],
+			"languageProficiencies": [
+				{
+					"anyStandard": 2
+				}
+			],
+			"startingEquipment": [
+				{
+					"_": [
+						{
+							"item": "holy symbol|phb",
+							"displayName": "holy symbol (a gift to you when you entered the priesthood)"
+						},
+						{
+							"special": "sticks of incense",
+							"quantity": 5
+						},
+						{
+							"special": "vestments"
+						},
+						"common clothes|phb",
+						{
+							"item": "pouch|phb",
+							"containsValue": 1500
+						}
+					]
+				},
+				{
+					"a": [
+						{
+							"item": "book|phb",
+							"displayName": "prayer book"
+						}
+					],
+					"b": [
+						{
+							"special": "prayer wheel"
+						}
+					]
+				}
+			],
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Skill Proficiencies:",
+							"entry": "{@skill Insight}, {@skill Religion}"
+						},
+						{
+							"type": "item",
+							"name": "Languages:",
+							"entry": "Two of your choice"
+						},
+						{
+							"type": "item",
+							"name": "Equipment:",
+							"entry": "A {@item holy symbol|phb} (a gift to you when you entered the priesthood), a prayer {@item book|phb} or prayer wheel, 5 sticks of incense, vestments, a set of {@item common clothes|phb}, and a belt {@item pouch|phb} containing 15 gp"
+						}
+					]
+				},
+				{
+					"name": "Feature: Shelter of the Faithful",
+					"type": "entries",
+					"entries": [
+						"As an acolyte, you command the respect of those who share your faith, and you can perform the religious ceremonies of your deity. You and your adventuring companions can expect to receive free healing and care at a temple, shrine, or other established presence of your faith, though you must provide any material components needed for spells. Those who share your religion will support you (but only you) at a modest lifestyle.",
+						"You might also have ties to a specific temple dedicated to your chosen deity or pantheon, and you have a residence there. This could be the temple where you used to serve, if you remain on good terms with it, or a temple where you have found a new home. While near your temple, you can call upon the priests for assistance, provided the assistance you ask for is not hazardous and you remain in good standing with your temple."
+					],
+					"data": {
+						"isFeature": true
+					}
+				},
+				{
+					"name": "Suggested Characteristics",
+					"type": "entries",
+					"entries": [
+						"Acolytes are shaped by their experience in temples or other religious communities. Their study of the history and tenets of their faith and their relationships to temples, shrines, or hierarchies affect their mannerisms and ideals. Their flaws might be some hidden hypocrisy or heretical idea, or an ideal or bond taken to an extreme.",
+						{
+							"type": "table",
+							"colLabels": [
+								"d8",
+								"Personality Trait"
+							],
+							"colStyles": [
+								"col-1 text-center",
+								"col-11"
+							],
+							"rows": [
+								[
+									"1",
+									"I idolize a particular hero of my faith, and constantly refer to that person's deeds and example."
+								],
+								[
+									"2",
+									"I can find common ground between the fiercest enemies, empathizing with them and always working toward peace."
+								],
+								[
+									"3",
+									"I see omens in every event and action. The gods try to speak to us, we just need to listen."
+								],
+								[
+									"4",
+									"Nothing can shake my optimistic attitude."
+								],
+								[
+									"5",
+									"I quote (or misquote) sacred texts and proverbs in almost every situation."
+								],
+								[
+									"6",
+									"I am tolerant (or intolerant) of other faiths and respect (or condemn) the worship of other gods."
+								],
+								[
+									"7",
+									"I've enjoyed fine food, drink, and high society among my temple's elite. Rough living grates on me."
+								],
+								[
+									"8",
+									"I've spent so long in the temple that I have little practical experience dealing with people in the outside world."
+								]
+							]
+						},
+						{
+							"type": "table",
+							"colLabels": [
+								"d6",
+								"Ideal"
+							],
+							"colStyles": [
+								"col-1 text-center",
+								"col-11"
+							],
+							"rows": [
+								[
+									"1",
+									"Tradition. The ancient traditions of worship and sacrifice must be preserved and upheld. (Lawful)"
+								],
+								[
+									"2",
+									"Charity. I always try to help those in need, no matter what the personal cost. (Good)"
+								],
+								[
+									"3",
+									"Change. We must help bring about the changes the gods are constantly working in the world. (Chaotic)"
+								],
+								[
+									"4",
+									"Power. I hope to one day rise to the top of my faith's religious hierarchy. (Lawful)"
+								],
+								[
+									"5",
+									"Faith. I trust that my deity will guide my actions. I have faith that if I work hard, things will go well. (Lawful)"
+								],
+								[
+									"6",
+									"Aspiration. I seek to prove myself worthy of my god's favor by matching my actions against his or her teachings. (Any)"
+								]
+							]
+						},
+						{
+							"type": "table",
+							"colLabels": [
+								"d6",
+								"Bond"
+							],
+							"colStyles": [
+								"col-1 text-center",
+								"col-11"
+							],
+							"rows": [
+								[
+									"1",
+									"I would die to recover an ancient relic of my faith that was lost long ago."
+								],
+								[
+									"2",
+									"I will someday get revenge on the corrupt temple hierarchy who branded me a heretic."
+								],
+								[
+									"3",
+									"I owe my life to the priest who took me in when my parents died."
+								],
+								[
+									"4",
+									"Everything I do is for the common people."
+								],
+								[
+									"5",
+									"I will do anything to protect the temple where I served."
+								],
+								[
+									"6",
+									"I seek to preserve a sacred text that my enemies consider heretical and seek to destroy."
+								]
+							]
+						},
+						{
+							"type": "table",
+							"colLabels": [
+								"d6",
+								"Flaw"
+							],
+							"colStyles": [
+								"col-1 text-center",
+								"col-11"
+							],
+							"rows": [
+								[
+									"1",
+									"I judge others harshly, and myself even more severely."
+								],
+								[
+									"2",
+									"I put too much trust in those who wield power within my temple's hierarchy."
+								],
+								[
+									"3",
+									"My piety sometimes leads me to blindly trust those that profess faith in my god."
+								],
+								[
+									"4",
+									"I am inflexible in my thinking."
+								],
+								[
+									"5",
+									"I am suspicious of strangers and expect the worst of them."
+								],
+								[
+									"6",
+									"Once I pick a goal, I become obsessed with it to the detriment of everything else in my life."
+								]
+							]
+						}
+					]
+				}
+			],
+			"hasFluff": true
+		},
+		{
+			"name": "Acolyte",
+			"source": "XPHB",
+			"page": 178,
+			"freeRules2024": true,
+			"edition": "one",
+			"ability": [
+				{
+					"choose": {
+						"weighted": {
+							"from": [
+								"int",
+								"wis",
+								"cha"
+							],
+							"weights": [
+								2,
+								1
+							]
+						}
+					}
+				},
+				{
+					"choose": {
+						"weighted": {
+							"from": [
+								"int",
+								"wis",
+								"cha"
+							],
+							"weights": [
+								1,
+								1,
+								1
+							]
+						}
+					}
+				}
+			],
+			"feats": [
+				{
+					"magic initiate; cleric|xphb": true
+				}
+			],
+			"skillProficiencies": [
+				{
+					"insight": true,
+					"religion": true
+				}
+			],
+			"toolProficiencies": [
+				{
+					"calligrapher's supplies": true
+				}
+			],
+			"startingEquipment": [
+				{
+					"A": [
+						{
+							"item": "book|xphb",
+							"displayName": "Book (Prayers)"
+						},
+						{
+							"item": "calligrapher's supplies|xphb"
+						},
+						{
+							"item": "holy symbol|xphb"
+						},
+						{
+							"item": "parchment|xphb",
+							"quantity": 10
+						},
+						{
+							"item": "robe|xphb"
+						},
+						{
+							"value": 800
+						}
+					],
+					"B": [
+						{
+							"value": 5000
+						}
+					]
+				}
+			],
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability Scores:",
+							"entry": "Intelligence, Wisdom, Charisma"
+						},
+						{
+							"type": "item",
+							"name": "Feat:",
+							"entry": "{@feat Magic Initiate|XPHB} (Cleric)"
+						},
+						{
+							"type": "item",
+							"name": "Skill Proficiencies:",
+							"entry": "{@skill Insight|XPHB}, {@skill Religion|XPHB}"
+						},
+						{
+							"type": "item",
+							"name": "Tool Proficiency:",
+							"entry": "{@item Calligrapher's Supplies|XPHB}"
+						},
+						{
+							"type": "item",
+							"name": "Equipment:",
+							"entry": "Choose A or B: (A) {@item Calligrapher's Supplies|XPHB}, {@item Book|XPHB|Book (prayers)}, {@item Holy Symbol|XPHB}, {@item Parchment|XPHB} (10 sheets), {@item Robe|xphb}, 8 GP; or (B) 50 GP"
+						}
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Anthropologist",
+			"source": "ToA",
+			"page": 191,
+			"skillProficiencies": [
+				{
+					"insight": true,
+					"religion": true
+				}
+			],
+			"languageProficiencies": [
+				{
+					"anyStandard": 2
+				}
+			],
+			"startingEquipment": [
+				{
+					"_": [
+						{
+							"special": "leather-bound diary"
+						},
+						"ink (1-ounce bottle)|phb",
+						"ink pen|phb",
+						"traveler's clothes|phb",
+						{
+							"item": "trinket|phb",
+							"displayName": "trinket of special significance"
+						},
+						{
+							"item": "pouch|phb",
+							"containsValue": 1000
+						}
+					]
+				}
+			],
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Skill Proficiencies:",
+							"entry": "{@skill Insight}, {@skill Religion}"
+						},
+						{
+							"type": "item",
+							"name": "Languages:",
+							"entry": "Two of your choice"
+						},
+						{
+							"type": "item",
+							"name": "Equipment:",
+							"entry": "A leather-bound diary, a {@item Ink (1-ounce bottle)|phb|bottle of ink}, an {@item ink pen|phb}, a set of {@item traveler's clothes|phb}, one {@item trinket|phb} of special significance, and a {@item pouch|phb} containing 10 gp"
+						}
+					]
+				},
+				{
+					"name": "Cultural Chameleon",
+					"type": "entries",
+					"entries": [
+						"Before becoming an adventurer, you spent much of your adult life away from your homeland, living among people different from your kin. You came to understand these foreign cultures and the ways of their people, who eventually treated you as one of their own. One culture had more of an influence on you than any other, shaping your beliefs and customs Choose a race whose culture you've adopted, or roll on the Adopted Culture table.",
+						{
+							"type": "table",
+							"colLabels": [
+								"d8",
+								"Culture"
+							],
+							"colStyles": [
+								"col-1 text-center",
+								"col-11"
+							],
+							"rows": [
+								[
+									"1",
+									"Aarakocra"
+								],
+								[
+									"2",
+									"Dwarf"
+								],
+								[
+									"3",
+									"Elf"
+								],
+								[
+									"4",
+									"Goblin"
+								],
+								[
+									"5",
+									"Halfling"
+								],
+								[
+									"6",
+									"Human"
+								],
+								[
+									"7",
+									"Lizardfolk"
+								],
+								[
+									"8",
+									"Orc"
+								]
+							]
+						}
+					]
+				},
+				{
+					"name": "Feature: Adept Linguist",
+					"type": "entries",
+					"entries": [
+						"You can communicate with humanoids who don't speak any language you know. You must observe the humanoids interacting with one another for at least 1 day, after which you learn a handful of important words, expressions, and gestures - enough to communicate on a rudimentary level."
+					],
+					"data": {
+						"isFeature": true
+					}
+				},
+				{
+					"name": "Suggested Characteristics",
+					"type": "entries",
+					"entries": [
+						"Anthropologists leave behind the societies into which they were born to discover what life is like in other parts of the world. They seek to see how other races and civilizations survive - or why they did not. Some anthropologists are driven by intellectual curiosity, while others want the fame and recognition that comes with being the first to discover a new people, a lost tribe, or the truth about an ancient empire's downfall.",
+						{
+							"type": "table",
+							"colLabels": [
+								"d6",
+								"Personality Trait"
+							],
+							"colStyles": [
+								"col-1 text-center",
+								"col-11"
+							],
+							"rows": [
+								[
+									"1",
+									"I prefer the company of those who aren't like me, including people of other races"
+								],
+								[
+									"2",
+									"I'm a stickler when it comes to observing proper etiquette and local customs"
+								],
+								[
+									"3",
+									"I would rather observe than meddle"
+								],
+								[
+									"4",
+									"By living among violent people, I have become desensitized to violence."
+								],
+								[
+									"5",
+									"I would risk life and limb to discover a new culture or unravel the secrets of a dead one."
+								],
+								[
+									"6",
+									"When I arrive at a new settlement for the first time, I must learn all its customs."
+								]
+							]
+						},
+						{
+							"type": "table",
+							"colLabels": [
+								"d6",
+								"Ideal"
+							],
+							"colStyles": [
+								"col-1 text-center",
+								"col-11"
+							],
+							"rows": [
+								[
+									"1",
+									"Discovery. I want to be the first person to discover a lost culture. (Any)"
+								],
+								[
+									"2",
+									"Distance. One must not interfere with the affairs of another culture - even one in need of aid. (Lawful)"
+								],
+								[
+									"3",
+									"Knowledge. By understanding other races and cultures, we learn to understand ourselves. (Any)"
+								],
+								[
+									"4",
+									"Power. Common people crave strong leadership, and I do my utmost to provide it. (Lawful)"
+								],
+								[
+									"5",
+									"Protection. I must do everything possible to save a society facing extinction. (Good)"
+								],
+								[
+									"6",
+									"Indifferent. Life is cruel. What's the point in saving people if they're going to die anyway? (Chaotic)"
+								]
+							]
+						},
+						{
+							"type": "table",
+							"colLabels": [
+								"d6",
+								"Bond"
+							],
+							"colStyles": [
+								"col-1 text-center",
+								"col-11"
+							],
+							"rows": [
+								[
+									"1",
+									"My mentor gave me a journal filled with lore and wisdom. Losing it would devastate me."
+								],
+								[
+									"2",
+									"Having lived among the people of a primeval tribe or clan, I long to return and see how they are faring."
+								],
+								[
+									"3",
+									"Years ago, tragedy struck the members of an isolated society I befriended, and I will honor them."
+								],
+								[
+									"4",
+									"I want to learn more about a particular humanoid culture that fascinates me."
+								],
+								[
+									"5",
+									"I seek to avenge a clan, tribe, kingdom, or empire that was wiped out."
+								],
+								[
+									"6",
+									"I have a trinket that I believe is the key to finding a long-lost society."
+								]
+							]
+						},
+						{
+							"type": "table",
+							"colLabels": [
+								"d6",
+								"Flaw"
+							],
+							"colStyles": [
+								"col-1 text-center",
+								"col-11"
+							],
+							"rows": [
+								[
+									"1",
+									"Boats make me seasick."
+								],
+								[
+									"2",
+									"I talk to myself, and I don't make friends easily."
+								],
+								[
+									"3",
+									"I believe that I'm intellectually superior to people from other cultures and have much to teach them."
+								],
+								[
+									"4",
+									"I've picked up some unpleasant habits living among goblins, lizardfolk, or orcs."
+								],
+								[
+									"5",
+									"I complain about everything."
+								],
+								[
+									"6",
+									"I wear a tribal mask and never take it off."
+								]
+							]
+						}
+					]
+				}
+			],
+			"hasFluff": true
+		}
+	],
+	"race": [
+		{
+			"name": "Dragonborn",
+			"source": "XPHB",
+			"page": 187,
+			"edition": "one",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"M"
+			],
+			"speed": 30,
+			"darkvision": 60,
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 5-7 feet tall)"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Draconic Ancestry",
+					"entries": [
+						"Your lineage stems from a dragon progenitor. Choose the kind of dragon from the Draconic Ancestors table. Your choice affects your Breath Weapon and {@variantrule Damage|XPHB} {@variantrule Resistance|XPHB} traits as well as your appearance.",
+						{
+							"type": "table",
+							"caption": "Draconic Ancestors",
+							"colLabels": [
+								"Dragon",
+								"Damage Type"
+							],
+							"colStyles": [
+								"col-6",
+								"col-6"
+							],
+							"rows": [
+								[
+									"Black",
+									"Acid"
+								],
+								[
+									"Blue",
+									"Lightning"
+								],
+								[
+									"Brass",
+									"Fire"
+								],
+								[
+									"Bronze",
+									"Lightning"
+								],
+								[
+									"Copper",
+									"Acid"
+								],
+								[
+									"Gold",
+									"Fire"
+								],
+								[
+									"Green",
+									"Poison"
+								],
+								[
+									"Red",
+									"Fire"
+								],
+								[
+									"Silver",
+									"Cold"
+								],
+								[
+									"White",
+									"Cold"
+								]
+							]
+						}
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Breath Weapon",
+					"entries": [
+						"When you take the {@action Attack|XPHB} action on your turn, you can replace one of your attacks with an exhalation of magical energy in either a 15-foot {@variantrule Cone [Area of Effect]|XPHB|Cone} or a 30-foot {@variantrule Line [Area of Effect]|XPHB|Line} that is 5 feet wide (choose the shape each time). Each creature in that area must make a Dexterity saving throw ({@dc 8} plus your Constitution modifier and {@variantrule Proficiency|XPHB|Proficiency Bonus}). On a failed save, a creature takes {@damage 1d10} damage of the type determined by your Draconic Ancestry trait. On a successful save, a creature takes half as much damage. This damage increases by {@damage 1d10} when you reach character levels 5 ({@damage 2d10}), 11 ({@damage 3d10}), and 17 ({@damage 4d10}).",
+						"You can use this Breath Weapon a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Damage Resistance",
+					"entries": [
+						"You have {@variantrule Resistance|XPHB} to the damage type determined by your Draconic Ancestry trait."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 60 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Draconic Flight",
+					"entries": [
+						"When you reach character level 5, you can channel draconic magic to give yourself temporary flight. As a {@variantrule Bonus Action|XPHB}, you sprout spectral wings on your back that last for 10 minutes or until you retract the wings (no action required) or have the {@condition Incapacitated|XPHB} condition. During that time, you have a {@variantrule Fly Speed|XPHB} equal to your {@variantrule Speed|XPHB}. Your wings appear to be made of the same energy as your Breath Weapon. Once you use this trait, you can't use it again until you finish a {@variantrule Long Rest|XPHB}."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true,
+			"_versions": [
+				{
+					"_abstract": {
+						"name": "Dragonborn ({{color}})",
+						"source": "XPHB",
+						"_mod": {
+							"entries": [
+								{
+									"mode": "removeArr",
+									"names": "Draconic Ancestry"
+								},
+								{
+									"mode": "replaceArr",
+									"replace": "Breath Weapon",
+									"items": {
+										"type": "entries",
+										"name": "Breath Weapon",
+										"entries": [
+											"When you take the {@action Attack|XPHB} action on your turn, you can replace one of your attacks with an exhalation of magical energy in either a 15-foot {@variantrule Cone [Area of Effect]|XPHB|Cone} or a 30-foot {@variantrule Line [Area of Effect]|XPHB|Line} that is 5 feet wide (choose the shape each time). Each creature in that area must make a Dexterity saving throw ({@dc 8} plus your Constitution modifier and {@variantrule Proficiency|XPHB|Proficiency Bonus}). On a failed save, a creature takes {@damage 1d10} {{damageType}} damage. On a successful save, a creature takes half as much damage. This damage increases by {@damage 1d10} when you reach character levels 5 ({@damage 2d10}), 11 ({@damage 3d10}), and 17 ({@damage 4d10}).",
+											"You can use this Breath Weapon a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}."
+										]
+									}
+								},
+								{
+									"mode": "replaceArr",
+									"replace": "Damage Resistance",
+									"items": {
+										"type": "entries",
+										"name": "Damage Resistance",
+										"entries": [
+											"You have {@variantrule Resistance|XPHB} to {{damageType}} damage."
+										]
+									}
+								}
+							]
+						}
+					},
+					"_implementations": [
+						{
+							"_variables": {
+								"color": "Black",
+								"damageType": "Acid"
+							},
+							"resist": [
+								"acid"
+							]
+						},
+						{
+							"_variables": {
+								"color": "Blue",
+								"damageType": "Lightning"
+							},
+							"resist": [
+								"lightning"
+							]
+						},
+						{
+							"_variables": {
+								"color": "Brass",
+								"damageType": "Fire"
+							},
+							"resist": [
+								"fire"
+							]
+						},
+						{
+							"_variables": {
+								"color": "Bronze",
+								"damageType": "Lightning"
+							},
+							"resist": [
+								"lightning"
+							]
+						},
+						{
+							"_variables": {
+								"color": "Copper",
+								"damageType": "Acid"
+							},
+							"resist": [
+								"acid"
+							]
+						},
+						{
+							"_variables": {
+								"color": "Gold",
+								"damageType": "Fire"
+							},
+							"resist": [
+								"fire"
+							]
+						},
+						{
+							"_variables": {
+								"color": "Green",
+								"damageType": "Poison"
+							},
+							"resist": [
+								"poison"
+							]
+						},
+						{
+							"_variables": {
+								"color": "Red",
+								"damageType": "Fire"
+							},
+							"resist": [
+								"fire"
+							]
+						},
+						{
+							"_variables": {
+								"color": "Silver",
+								"damageType": "Cold"
+							},
+							"resist": [
+								"cold"
+							]
+						},
+						{
+							"_variables": {
+								"color": "White",
+								"damageType": "Cold"
+							},
+							"resist": [
+								"cold"
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Dwarf",
+			"source": "XPHB",
+			"page": 188,
+			"freeRules2024": true,
+			"edition": "one",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"M"
+			],
+			"speed": 30,
+			"darkvision": 120,
+			"resist": [
+				"poison"
+			],
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 4-5 feet tall)"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 120 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Dwarven Resilience",
+					"entries": [
+						"You have {@variantrule Resistance|XPHB} to Poison damage. You also have {@variantrule Advantage|XPHB} on saving throws you make to avoid or end the {@condition Poisoned|XPHB} condition."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Dwarven Toughness",
+					"entries": [
+						"Your {@variantrule Hit Points|XPHB|Hit Point} maximum increases by 1, and it increases by 1 again whenever you gain a level."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Stonecunning",
+					"entries": [
+						"As a {@variantrule Bonus Action|XPHB}, you gain {@sense Tremorsense|XPHB} with a range of 60 feet for 10 minutes. You must be on a stone surface or touching a stone surface to use this {@sense Tremorsense|XPHB}. The stone can be natural or worked.",
+						"You can use this {@variantrule Bonus Action|XPHB} a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Custom Lineage",
+			"source": "TCE",
+			"page": 8,
+			"lineage": true,
+			"size": [
+				"S",
+				"M"
+			],
+			"speed": 30,
+			"ability": [
+				{
+					"choose": {
+						"from": [
+							"str",
+							"dex",
+							"con",
+							"int",
+							"wis",
+							"cha"
+						],
+						"amount": 2
+					}
+				}
+			],
+			"darkvision": 60,
+			"feats": [
+				{
+					"any": 1
+				}
+			],
+			"skillProficiencies": [
+				{
+					"any": 1
+				}
+			],
+			"languageProficiencies": [
+				{
+					"common": true,
+					"anyStandard": 1
+				}
+			],
+			"entries": [
+				"Instead of choosing one of the game's races for your character at 1st level, you can use the following traits to represent your character's lineage, giving you full control over how your character's origin shaped them:",
+				{
+					"type": "entries",
+					"name": "Creature Type",
+					"entries": [
+						"You are a humanoid. You determine your appearance and whether you resemble any of your kin."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Size",
+					"entries": [
+						"You are Small or Medium (your choice)."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Feat",
+					"entries": [
+						"You gain one {@5etools feat|feats.html} of your choice for which you qualify."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Variable Trait",
+					"entries": [
+						"You gain one of the following options of your choice: (a) {@sense darkvision} with a range of 60 feet or (b) proficiency in one skill of your choice."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Languages",
+					"entries": [
+						"You can speak, read, and write Common and one other language that you and your DM agree is appropriate for your character."
+					]
+				},
+				"Your race is considered to be a Custom Lineage for any game feature that requires a certain race, such as elf or dwarf."
+			],
+			"_versions": [
+				{
+					"name": "Custom Lineage; Darkvision",
+					"source": "TCE",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Variable Trait",
+							"items": {
+								"name": "Variable Trait; Darkvision",
+								"type": "entries",
+								"entries": [
+									"You gain {@sense darkvision} with a range of 60 feet."
+								]
+							}
+						}
+					},
+					"skillProficiencies": null
+				},
+				{
+					"name": "Custom Lineage; Skill Proficiency",
+					"source": "TCE",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Variable Trait",
+							"items": {
+								"name": "Variable Trait; Skill Proficiency",
+								"type": "entries",
+								"entries": [
+									"You gain proficiency in one skill of your choice."
+								]
+							}
+						}
+					},
+					"darkvision": null
+				}
+			]
+		}
+	]
+}
