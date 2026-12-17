@@ -80,6 +80,7 @@
     });
   </script>
 
+  <script src="cc-sync.js"></script>
   <script>
     (function() {
       var isAndroid = /Android/i.test(navigator.userAgent);
@@ -113,11 +114,18 @@
           interstitial.style.display = 'flex';
         }
       } else {
-        // Only load Flutter if NOT mobile
-        var script = document.createElement('script');
-        script.src = "flutter_bootstrap.js";
-        script.async = true;
-        document.body.appendChild(script);
+        // Only load Flutter if NOT mobile. Wait for Supabase sync first so data is consistent across browsers.
+        var loadFlutter = function() {
+          var script = document.createElement('script');
+          script.src = "flutter_bootstrap.js";
+          script.async = true;
+          document.body.appendChild(script);
+        };
+        if (window.__ccSyncReady && typeof window.__ccSyncReady.then === 'function') {
+          window.__ccSyncReady.then(function(){ loadFlutter(); }).catch(function(){ loadFlutter(); });
+        } else {
+          loadFlutter();
+        }
       }
     })();
   </script>
