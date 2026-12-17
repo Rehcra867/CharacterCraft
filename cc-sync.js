@@ -6,14 +6,15 @@
   const DB_NAME = 'character_craft_5e';
   const STORE = 'json_files';
   const POLL_MS = 10000;
+  // Only sync user data via Supabase (small). Compendium data is integrated into the website as seed files.
+  const SYNC_KEYS = new Set(['pc_characters.json','campaigns.json']);
   let lastPush = {};
   let applyingRemote = false;
   let ready = false;
 
   function headers(extra){ return Object.assign({'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'}, extra||{}); }
-
   async function sbGetAll(){
-    const r = await fetch(SUPABASE_URL + '/rest/v1/' + TABLE + '?select=name,content,updated_at', {headers: headers()});
+    const r = await fetch(SUPABASE_URL + '/rest/v1/' + TABLE + '?select=name,content,updated_at&name=in.(pc_characters.json,campaigns.json)', {headers: headers()});
     if(!r.ok) throw new Error('sb get '+r.status);
     return await r.json();
   }
@@ -27,12 +28,10 @@
     if(rows && rows[0]) lastPush[name] = rows[0].updated_at;
     return rows;
   }
-
   function openDb(){
     return new Promise((res,rej)=>{
-      const req = indexedDB.open(DB_NAME); // open existing version, don't force
-      req.onupgradeneeded = function(e){
-        // Fresh browser: create minimal schema so we can write; Flutter will also work with this.
+      const req = indexedDB.open(DB_NAME);
+      req.onupgradeneeded = function(){
         const db = req.result;
         if(!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
         if(!db.objectStoreNames.contains('image_blobs')) db.createObjectStore('image_blobs');
@@ -65,39 +64,25 @@
       tx.onerror = ()=>rej(tx.error);
     });
   }
-
-  async function waitForStore(timeoutMs){
-    const t0 = Date.now();
-    while(Date.now()-t0 < timeoutMs){
-      try { const db = await openDb(); const ok = hasStore(db); db.close(); if(ok) return true; } catch(e){}
-      await new Promise(r=>setTimeout(r, 500));
-    }
-    return false;
-  }
+  function hashSig(content){ let hash=0; for(let i=0;i<content.length;i++){ hash=((hash<<5)-hash)+content.charCodeAt(i); hash|=0; } return hash+':'+content.length; }
 
   async function initialSync(){
     try{
       let remote = [];
       try { remote = await sbGetAll(); } catch(e){ console.warn('[cc-sync] remote fetch failed', e); }
       const remoteMap = {};
-      remote.forEach(r=>{ remoteMap[r.name]=r; lastPush[r.name]=r.updated_at; });
+      remote.forEach(r=>{ if(SYNC_KEYS.has(r.name)){ remoteMap[r.name]=r; lastPush[r.name]=r.updated_at; } });
 
-      // If there is no local DB/store yet (fresh browser), wait a bit for Flutter to create it.
       let db = await openDb();
       if(!hasStore(db)){
         db.close();
-        // Fresh browser: if we have remote data, create store and seed it now so app sees it.
         if(remote.length > 0){
-          // reopen - onupgradeneeded will create store if version bump needed; but easier to bump
-          // Instead, just wait for app to create? No, app loads after us.
-          // Create store by upgrading version.
           await new Promise((res,rej)=>{
-            const r = indexedDB.open(DB_NAME); // get current
+            const r = indexedDB.open(DB_NAME);
             r.onsuccess = ()=>{
               const d = r.result;
               if(d.objectStoreNames.contains(STORE)){ d.close(); res(); return; }
-              const v = d.version;
-              d.close();
+              const v = d.version; d.close();
               const r2 = indexedDB.open(DB_NAME, v+1);
               r2.onupgradeneeded = ()=>{ const d2=r2.result; if(!d2.objectStoreNames.contains(STORE)) d2.createObjectStore(STORE); if(!d2.objectStoreNames.contains('image_blobs')) d2.createObjectStore('image_blobs'); };
               r2.onsuccess = ()=>{ r2.result.close(); res(); };
@@ -107,8 +92,7 @@
           });
           db = await openDb();
         } else {
-          // no remote data, no local store - nothing to do yet
-          console.log('[cc-sync] no store and no remote data yet');
+          console.log('[cc-sync] no store and no remote user data yet');
           return true;
         }
       }
@@ -116,8 +100,9 @@
       const local = await idbGetAll(db);
       let changed = false;
 
-      // push local-only to remote
+      // push local-only user data to remote
       for(const name of Object.keys(local)){
+        if(!SYNC_KEYS.has(name)) continue;
         if(!remoteMap[name]){
           try {
             const content = typeof local[name] === 'string' ? local[name] : JSON.stringify(local[name]);
@@ -129,20 +114,16 @@
       }
       // pull remote into local (remote wins on startup for cross-browser consistency)
       for(const r of remote){
+        if(!SYNC_KEYS.has(r.name)) continue;
         const localVal = local[r.name];
         const localStr = typeof localVal === 'string' ? localVal : (localVal==null?null:JSON.stringify(localVal));
         if(r.content == null) continue;
-        if(localStr == null){
+        if(localStr == null || localStr !== r.content){
+          try { if(localStr) localStorage.setItem('cc_backup_'+r.name, localStr); } catch(e){}
           await idbPut(db, r.name, r.content);
           localStorage.setItem('cc_pushed_hash_'+r.name, hashSig(r.content));
-          changed = true;
-          console.log('[cc-sync] pulled remote->local (new)', r.name);
-        } else if(localStr !== r.content){
-          try { localStorage.setItem('cc_backup_'+r.name, localStr); } catch(e){}
-          await idbPut(db, r.name, r.content);
-          localStorage.setItem('cc_pushed_hash_'+r.name, hashSig(r.content));
-          changed = true;
-          console.log('[cc-sync] pulled remote->local (update)', r.name);
+          if(localStr !== r.content) changed = true;
+          console.log('[cc-sync] pulled remote->local', r.name);
         } else {
           localStorage.setItem('cc_pushed_hash_'+r.name, hashSig(r.content));
         }
@@ -163,11 +144,6 @@
     }
   }
 
-  function hashSig(content){
-    let hash = 0; for(let i=0;i<content.length;i++){ hash = ((hash<<5)-hash) + content.charCodeAt(i); hash |= 0; }
-    return hash + ':' + content.length;
-  }
-
   async function pushLocalChanges(){
     if(applyingRemote) return;
     try{
@@ -176,6 +152,7 @@
       const local = await idbGetAll(db);
       db.close();
       for(const name of Object.keys(local)){
+        if(!SYNC_KEYS.has(name)) continue;
         const content = typeof local[name] === 'string' ? local[name] : JSON.stringify(local[name]);
         const sig = hashSig(content);
         if(localStorage.getItem('cc_pushed_hash_'+name) === sig) continue;
@@ -194,32 +171,19 @@
       const local = await idbGetAll(db);
       let changedNames = [];
       for(const r of remote){
-        if(!r.content) continue;
+        if(!SYNC_KEYS.has(r.name) || !r.content) continue;
         const prev = lastPush[r.name];
         if(prev === r.updated_at) continue;
         const localVal = local[r.name];
         const localStr = typeof localVal === 'string' ? localVal : (localVal==null?null:JSON.stringify(localVal));
         if(localStr !== r.content){
-          const localSig = localStr==null ? null : hashSig(localStr);
-          const pushedSig = localStorage.getItem('cc_pushed_hash_'+r.name);
-          // apply remote if local was never changed locally since last push, or local missing
-          if(localStr == null || localSig === pushedSig){
-            applyingRemote = true;
-            await idbPut(db, r.name, r.content);
-            localStorage.setItem('cc_pushed_hash_'+r.name, hashSig(r.content));
-            lastPush[r.name] = r.updated_at;
-            changedNames.push(r.name);
-            applyingRemote = false;
-          } else {
-            // conflict: keep remote for consistency, backup local
-            applyingRemote = true;
-            try { localStorage.setItem('cc_conflict_'+r.name, localStr); } catch(e){}
-            await idbPut(db, r.name, r.content);
-            localStorage.setItem('cc_pushed_hash_'+r.name, hashSig(r.content));
-            lastPush[r.name] = r.updated_at;
-            changedNames.push(r.name);
-            applyingRemote = false;
-          }
+          applyingRemote = true;
+          try { if(localStr) localStorage.setItem('cc_backup_'+r.name, localStr); } catch(e){}
+          await idbPut(db, r.name, r.content);
+          localStorage.setItem('cc_pushed_hash_'+r.name, hashSig(r.content));
+          lastPush[r.name] = r.updated_at;
+          changedNames.push(r.name);
+          applyingRemote = false;
         } else {
           lastPush[r.name] = r.updated_at;
           localStorage.setItem('cc_pushed_hash_'+r.name, hashSig(r.content));
@@ -237,7 +201,7 @@
       d.onclick=()=>location.reload();
       document.body.appendChild(d);
     }
-    d.textContent='Synced from cloud: '+names.slice(0,3).join(', ')+(names.length>3?'...':'')+'. Click to reload.';
+    d.textContent='Character data synced. Click to reload.';
   }
 
   function hookIDB(){
@@ -259,7 +223,7 @@
     setTimeout(pushLocalChanges, 2000);
     setInterval(pollRemote, POLL_MS);
     setInterval(pushLocalChanges, 15000);
-    console.log('[cc-sync] ready');
+    console.log('[cc-sync] ready (character sync only)');
     return true;
   }
 
