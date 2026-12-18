@@ -215,8 +215,36 @@
     IDBObjectStore.prototype.delete = function(){ const r = origDelete.apply(this, arguments); if(isTarget(this)) schedulePush(); return r; };
   }
 
+  const SEED_FILES = ['backgrounds.json','classes.json','features.json','items.json','npc_characters.json','species.json','spells.json'];
+  async function seedCompendiumIfMissing(){
+    try{
+      const db = await openDb();
+      if(!hasStore(db)){ db.close(); return; }
+      const local = await idbGetAll(db);
+      const missing = SEED_FILES.filter(n => local[n] == null);
+      if(missing.length === 0){ db.close(); return; }
+      console.log('[cc-sync] seeding compendium data', missing);
+      // small progress indicator
+      let d = document.getElementById('cc-seed-notice');
+      if(!d){ d=document.createElement('div'); d.id='cc-seed-notice'; d.style.cssText='position:fixed;bottom:16px;left:16px;background:#1e1e1e;color:#fff;padding:10px 14px;border-radius:8px;font:13px sans-serif;z-index:99999;box-shadow:0 4px 12px rgba(0,0,0,.4)'; document.body.appendChild(d); }
+      for(let i=0;i<missing.length;i++){
+        const name = missing[i];
+        d.textContent = 'Loading compendium data ('+(i+1)+'/'+missing.length+'): '+name+'...';
+        const resp = await fetch('./seed/'+name, {cache:'force-cache'});
+        if(!resp.ok) { console.warn('[cc-sync] seed fetch failed', name, resp.status); continue; }
+        const text = await resp.text();
+        await idbPut(db, name, text);
+        console.log('[cc-sync] seeded', name);
+      }
+      db.close();
+      d.textContent = 'Compendium data ready.';
+      setTimeout(()=>{ if(d.parentNode) d.parentNode.removeChild(d); }, 2000);
+    } catch(e){ console.warn('[cc-sync] seed error', e); }
+  }
+
   async function start(){
     hookIDB();
+    await seedCompendiumIfMissing();
     const ok = await initialSync();
     if(!ok) return false;
     ready = true;
