@@ -92,49 +92,17 @@
   <script src="cc-p2p.js"></script>
   <script>
     (function() {
-      var isAndroid = /Android/i.test(navigator.userAgent);
-      var isiOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-      var isMobile = isAndroid || isiOS;
-
-      if (isMobile) {
-        var interstitial = document.getElementById('mobile-interstitial');
-        var storeBtn = document.getElementById('store-button');
-        var msgEl = document.getElementById('interstitial-msg');
-
-        // Localization
-        var lang = navigator.language || navigator.userLanguage;
-        var isPt = lang && lang.toLowerCase().startsWith('pt');
-
-        if (isPt) {
-          msgEl.innerText = "Este aplicativo não está disponível em navegadores móveis. Por favor, baixe o aplicativo nativo para o seu dispositivo.";
-        }
-
-        if (isAndroid) {
-          storeBtn.href = "https://play.google.com/store/apps/details?id=com.charactercraft.renanmgs";
-          storeBtn.innerText = isPt ? "Baixar no Google Play" : "Get it on Google Play";
-          interstitial.style.display = 'flex';
-        } else if (isiOS) {
-          storeBtn.href = "https://apps.apple.com/app/id6746456690";
-          storeBtn.innerText = isPt ? "Baixar na App Store" : "Download on the App Store";
-          interstitial.style.display = 'flex';
-        } else {
-          // Fallback for other mobile devices
-          storeBtn.style.display = 'none';
-          interstitial.style.display = 'flex';
-        }
+      // Load Flutter on all devices (including mobile web). Wait for sync/seed prep first.
+      var loadFlutter = function() {
+        var script = document.createElement('script');
+        script.src = "flutter_bootstrap.js";
+        script.async = true;
+        document.body.appendChild(script);
+      };
+      if (window.__ccSyncReady && typeof window.__ccSyncReady.then === 'function') {
+        window.__ccSyncReady.then(function(){ loadFlutter(); }).catch(function(){ loadFlutter(); });
       } else {
-        // Only load Flutter if NOT mobile. Wait for Supabase sync first so data is consistent across browsers.
-        var loadFlutter = function() {
-          var script = document.createElement('script');
-          script.src = "flutter_bootstrap.js";
-          script.async = true;
-          document.body.appendChild(script);
-        };
-        if (window.__ccSyncReady && typeof window.__ccSyncReady.then === 'function') {
-          window.__ccSyncReady.then(function(){ loadFlutter(); }).catch(function(){ loadFlutter(); });
-        } else {
-          loadFlutter();
-        }
+        loadFlutter();
       }
     })();
   </script>
