@@ -232,11 +232,9 @@
         const name = missing[i];
         try {
           d.textContent = 'Loading compendium ('+(i+1)+'/'+missing.length+'): '+name.replace('.json','')+'...';
-          // skip very large seed on low-memory devices
-          const head = await fetch('./seed/'+name, {method:'HEAD', cache:'force-cache'}).catch(()=>null);
-          const size = head && head.headers.get('content-length') ? parseInt(head.headers.get('content-length'),10) : 0;
+          // skip only npc_characters.json on mobile/iOS to reduce memory (can be added later)
           const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-          if(isMobile && size > 15*1024*1024){ console.warn('[cc-sync] skip large seed on mobile', name, size); d.textContent='Skipping large file on mobile: '+name; continue; }
+          if(isMobile && name === 'npc_characters.json'){ console.warn('[cc-sync] skip npc_characters.json on mobile'); d.textContent='Skipping NPC compendium on mobile: '+name; continue; }
           const resp = await fetch('./seed/'+name, {cache:'force-cache'});
           if(!resp.ok) { console.warn('[cc-sync] seed fetch failed', name, resp.status); continue; }
           const text = await resp.text();
