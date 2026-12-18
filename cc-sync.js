@@ -221,7 +221,8 @@
       const db = await openDb();
       if(!hasStore(db)){ db.close(); return; }
       const local = await idbGetAll(db);
-      const missing = SEED_FILES.filter(n => local[n] == null);
+      const isSmall = (v) => { if(v==null) return true; const s = typeof v==='string'?v:JSON.stringify(v); return s.length < 500000; };
+      const missing = SEED_FILES.filter(n => isSmall(local[n]));
       if(missing.length === 0){ db.close(); return; }
       console.log('[cc-sync] seeding compendium data', missing);
       // small progress indicator
