@@ -219,6 +219,9 @@
   async function seedCompendiumIfMissing(){
     try{
       if(new URLSearchParams(location.search).get('noseed')==='1') return;
+      // On mobile/iOS skip auto-seeding (large JSON seeding can OOM). Manual XML import works better on mobile.
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      if(isMobile) { console.log('[cc-sync] skip auto-seed on mobile; use manual XML import'); return; }
       const db = await openDb();
       if(!hasStore(db)){ db.close(); return; }
       const local = await idbGetAll(db);
@@ -232,9 +235,6 @@
         const name = missing[i];
         try {
           d.textContent = 'Loading compendium ('+(i+1)+'/'+missing.length+'): '+name.replace('.json','')+'...';
-          // skip only npc_characters.json on mobile/iOS to reduce memory (can be added later)
-          const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-          if(isMobile && name === 'npc_characters.json'){ console.warn('[cc-sync] skip npc_characters.json on mobile'); d.textContent='Skipping NPC compendium on mobile: '+name; continue; }
           const resp = await fetch('./seed/'+name, {cache:'force-cache'});
           if(!resp.ok) { console.warn('[cc-sync] seed fetch failed', name, resp.status); continue; }
           const text = await resp.text();
