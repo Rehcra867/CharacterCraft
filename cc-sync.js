@@ -218,6 +218,7 @@
   const SEED_FILES = ['backgrounds.json','classes.json','features.json','items.json','npc_characters.json','species.json','spells.json'];
   async function seedCompendiumIfMissing(){
     try{
+      if(new URLSearchParams(location.search).get('noseed')==='1') return;
       const db = await openDb();
       if(!hasStore(db)){ db.close(); return; }
       const local = await idbGetAll(db);
@@ -225,17 +226,24 @@
       const missing = SEED_FILES.filter(n => isSmall(local[n]));
       if(missing.length === 0){ db.close(); return; }
       console.log('[cc-sync] seeding compendium data', missing);
-      // small progress indicator
       let d = document.getElementById('cc-seed-notice');
-      if(!d){ d=document.createElement('div'); d.id='cc-seed-notice'; d.style.cssText='position:fixed;bottom:16px;left:16px;background:#1e1e1e;color:#fff;padding:10px 14px;border-radius:8px;font:13px sans-serif;z-index:99999;box-shadow:0 4px 12px rgba(0,0,0,.4)'; document.body.appendChild(d); }
+      if(!d){ d=document.createElement('div'); d.id='cc-seed-notice'; d.style.cssText='position:fixed;bottom:16px;left:16px;background:#1e1e1e;color:#fff;padding:10px 14px;border-radius:8px;font:13px sans-serif;z-index:99999;box-shadow:0 4px 12px rgba(0,0,0,.4);max-width:320px'; (document.body||document.documentElement).appendChild(d); }
       for(let i=0;i<missing.length;i++){
         const name = missing[i];
-        d.textContent = 'Loading compendium data ('+(i+1)+'/'+missing.length+'): '+name+'...';
-        const resp = await fetch('./seed/'+name, {cache:'force-cache'});
-        if(!resp.ok) { console.warn('[cc-sync] seed fetch failed', name, resp.status); continue; }
-        const text = await resp.text();
-        await idbPut(db, name, text);
-        console.log('[cc-sync] seeded', name);
+        try {
+          d.textContent = 'Loading compendium ('+(i+1)+'/'+missing.length+'): '+name.replace('.json','')+'...';
+          // skip very large seed on low-memory devices
+          const head = await fetch('./seed/'+name, {method:'HEAD', cache:'force-cache'}).catch(()=>null);
+          const size = head && head.headers.get('content-length') ? parseInt(head.headers.get('content-length'),10) : 0;
+          const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+          if(isMobile && size > 15*1024*1024){ console.warn('[cc-sync] skip large seed on mobile', name, size); d.textContent='Skipping large file on mobile: '+name; continue; }
+          const resp = await fetch('./seed/'+name, {cache:'force-cache'});
+          if(!resp.ok) { console.warn('[cc-sync] seed fetch failed', name, resp.status); continue; }
+          const text = await resp.text();
+          await idbPut(db, name, text);
+          console.log('[cc-sync] seeded', name);
+        } catch(e){ console.warn('[cc-sync] seed failed for', name, e); }
+        await new Promise(r=>setTimeout(r,100));
       }
       db.close();
       d.textContent = 'Compendium data ready.';
@@ -245,9 +253,11 @@
 
   async function start(){
     hookIDB();
-    await seedCompendiumIfMissing();
-    const ok = await initialSync();
-    if(!ok) return false;
+    try { await seedCompendiumIfMissing(); } catch(e){ console.warn('[cc-sync] seed blocked', e); }
+    try {
+      const ok = await initialSync();
+      if(!ok) return false;
+    } catch(e){ console.warn('[cc-sync] initial sync failed', e); }
     ready = true;
     setTimeout(pushLocalChanges, 2000);
     setInterval(pollRemote, POLL_MS);
